@@ -17,7 +17,31 @@
     </div>
 
     <div class="dashboard-layout">
-        <aside class="sidebar">
+        <!-- Sidebar for Mobile (Offcanvas) -->
+        <div class="offcanvas offcanvas-start" tabindex="-1" id="sidebarOffcanvas"
+            aria-labelledby="sidebarOffcanvasLabel">
+            <div class="offcanvas-header">
+                <h5 class="offcanvas-title" id="sidebarOffcanvasLabel">Menu</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body">
+                <aside class="sidebar-content">
+                    <nav>
+                        <ul>
+                            <li><a href="/dashboard">Dashboard</a></li>
+                            <li><a href="/">Goal Setting</a></li>
+                            <li><a href="/calendar" class="active">Progress</a></li>
+                        </ul>
+                    </nav>
+                    <div class="sidebar-footer">
+                        <button id="logout-btn">Logout</button>
+                    </div>
+                </aside>
+            </div>
+        </div>
+
+        <!-- Static Sidebar for Desktop -->
+        <aside class="sidebar sidebar-desktop">
             <h1 class="sidebar-title">Menu</h1>
             <nav>
                 <ul>
@@ -30,7 +54,21 @@
                 <button id="logout-btn">Logout</button>
             </div>
         </aside>
+
         <main class="main-content">
+            <!-- Mobile Header with Hamburger Menu -->
+            <header class="mobile-header">
+                <button class="btn btn-primary" type="button" data-bs-toggle="offcanvas"
+                    data-bs-target="#sidebarOffcanvas" aria-controls="sidebarOffcanvas">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
+                        class="bi bi-list" viewBox="0 0 16 16">
+                        <path fill-rule="evenodd"
+                            d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5" />
+                    </svg>
+                </button>
+                <h1 class="mobile-header-title">Progress</h1>
+            </header>
+
             <div class="container">
                 <h1>Your Progress</h1>
 
