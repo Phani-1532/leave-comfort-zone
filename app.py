@@ -479,6 +479,8 @@ def signup_page():
     return render_template('signup.html')
 
 if __name__ == '__main__':
-    # Running on port 5001 to match the API endpoint in app.js
-    # The frontend and backend are now served from the same origin.
-    app.run(debug=True, port=5001)
+    # Get port from environment variable or default to 5001 for local development
+    port = int(os.environ.get("PORT", 5001))
+    # Bind to 0.0.0.0 to be accessible in containerized environments (like Render)
+    # Set debug=False for production environments
+    app.run(host='0.0.0.0', port=port, debug=(port == 5001))
