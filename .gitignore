@@ -1,0 +1,30 @@
+# Environment variables
+# Keep database credentials, secret keys, etc. out of version control.
+.env
+
+# Virtual Environment
+# The virtual environment directory contains all the project's dependencies.
+# This should be recreated by developers using a requirements.txt file.
+venv/
+.venv/
+env/
+.env
+
+# Python cache files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# IDE and editor specific files
+.vscode/
+.idea/
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+
+# OS-generated files
+.DS_Store
+Thumbs.db
