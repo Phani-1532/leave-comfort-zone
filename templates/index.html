@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leave Comfort Zone</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href='../static/css/styles.css'>
+</head>
+
+<body>
+    <!-- Toast container -->
+    <div class="toast-container position-fixed top-0 end-0 p-3">
+        <!-- Toasts will be appended here by JavaScript -->
+    </div>
+
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <h1 class="sidebar-title">Menu</h1>
+            <nav>
+                <ul>
+                    <li><a href="/dashboard">Dashboard</a></li>
+                    <li><a href="/" class="active">Goal Setting</a></li>
+                    <li><a href="/calendar">Progress</a></li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <button id="logout-btn">Logout</button>
+            </div>
+        </aside>
+        <main class="main-content">
+            <!-- Main App Container -->
+            <div id="app-container" class="container">
+                <h1>Leave Comfort Zone</h1>
+                <section class="add-task-section">
+                    <h2>Add a New Challenge</h2>
+                    <form id="task-form">
+                        <div class="form-row">
+                            <input type="text" id="task-title" placeholder="What's your challenge?" required>
+                            <input type="number" id="task-push-score" min="1" max="10" placeholder="Push Score (1-10)"
+                                required>
+                            <input type="date" id="task-date" title="Schedule for date (optional)">
+                        </div>
+                        <button type="submit">Add Challenge</button>
+                    </form>
+                </section>
+                <section class="pending-tasks-section">
+                    <h2>Monthly Planning</h2>
+                    <div class="calendar-controls">
+                        <button id="prev-year-btn">&lt;</button>
+                        <h3 id="calendar-year">2024</h3>
+                        <button id="next-year-btn">&gt;</button>
+                    </div>
+                    <div id="month-tabs-container" class="month-tabs"></div>
+                    <h2 id="task-list-heading">Pending Challenges</h2>
+                    <ul id="pending-tasks-list">
+                        <!-- Tasks will be loaded here by JavaScript -->
+                    </ul>
+                </section>
+            </div>
+
+            <!-- Edit Task Modal -->
+            <div class="modal fade" id="edit-task-modal" tabindex="-1" aria-labelledby="editTaskModalLabel"
+                aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="editTaskModalLabel">Edit Challenge</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <form id="edit-task-form">
+                            <div class="modal-body">
+                                <input type="hidden" id="edit-task-id">
+                                <div class="mb-3">
+                                    <label for="edit-task-title" class="form-label">Title</label>
+                                    <input type="text" class="form-control" id="edit-task-title" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="edit-task-push-score" class="form-label">Push Score (1-10)</label>
+                                    <input type="number" class="form-control" id="edit-task-push-score" min="1" max="10"
+                                        required>
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                <button type="submit" class="btn btn-primary">Save Changes</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Delete Confirmation Modal -->
+            <div class="modal fade" id="delete-confirm-modal" tabindex="-1" aria-labelledby="deleteConfirmModalLabel"
+                aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="deleteConfirmModalLabel">Confirm Deletion</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <p>Are you sure you want to delete this challenge?</p>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"
+                                id="cancel-delete-btn">Cancel</button>
+                            <button type="button" class="btn btn-danger" id="confirm-delete-btn">Delete</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+    <script src="../static/js/app.js"></script>
+</body>
+
+</html>

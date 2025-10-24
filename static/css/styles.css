@@ -1,0 +1,578 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f7f6;
+    margin: 0;
+    color: #333;
+}
+
+body:has(> #auth-container) {
+    display: flex;
+    /* Only center content on auth pages */
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    max-width: 900px;
+    margin: 20px auto;
+    width: 100%;
+}
+
+#auth-container {
+    max-width: 400px;
+}
+
+h1,
+h2 {
+    color: #2c3e50;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+section {
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eee;
+}
+
+section:last-of-type {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+/* Progress Section */
+.progress-cards {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.progress-card {
+    background-color: #e8f4f8;
+    border: 1px solid #b3e0ff;
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    flex: 1;
+    min-width: 250px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.progress-card h3 {
+    color: #2980b9;
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.progress-card p {
+    margin: 5px 0;
+    font-size: 1.1em;
+}
+
+.progress-card .comparison {
+    font-size: 0.9em;
+    color: #666;
+}
+
+/* All-Time Stats Section */
+.all-time-stats-section .stats-cards {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.stat-card {
+    background-color: #f0ebf9;
+    border: 1px solid #d6c6f5;
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    flex: 1;
+    min-width: 250px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.stat-card h3 {
+    color: #5a32a3;
+    margin-top: 0;
+}
+
+.stat-card p {
+    font-size: 1.8em;
+    font-weight: bold;
+    color: #333;
+    margin: 10px 0 0 0;
+}
+
+/* Form Styling */
+.add-task-section form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    justify-content: center;
+}
+
+.add-task-section .form-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.add-task-section input[type="text"],
+.add-task-section input[type="number"],
+.add-task-section input[type="date"] {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1em;
+    min-width: 150px;
+}
+
+.add-task-section button {
+    background-color: #28a745;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    align-self: center;
+    transition: background-color 0.3s ease;
+}
+
+.add-task-section button:hover {
+    background-color: #218838;
+}
+
+/* Auth Form Styling */
+#auth-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#auth-container input {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1em;
+}
+
+#auth-container button {
+    background-color: #007bff;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.3s ease;
+    position: relative;
+}
+
+#auth-container button:hover {
+    background-color: #0056b3;
+}
+
+#auth-container p {
+    text-align: center;
+    margin-top: 20px;
+}
+
+#auth-container a {
+    color: #007bff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+#auth-container a:hover {
+    text-decoration: underline;
+}
+
+/* Validation and Feedback Styling */
+.error-message {
+    color: #dc3545;
+    font-size: 0.9em;
+    margin-top: -10px;
+    margin-bottom: 10px;
+    text-align: left;
+}
+
+input.invalid {
+    border-color: #dc3545;
+}
+
+/* Task List Styling */
+#pending-tasks-list {
+    list-style: none;
+    padding: 0;
+}
+
+#pending-tasks-list li {
+    background-color: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+/* Style for completed tasks */
+#pending-tasks-list li.completed {
+    background-color: #e9ecef;
+    /* A light grey background */
+}
+
+#pending-tasks-list li.completed .title {
+    text-decoration: line-through;
+    color: #6c757d;
+}
+
+.date-group-header {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #2980b9;
+    margin-top: 25px;
+    margin-bottom: 10px;
+    padding-bottom: 5px;
+    border-bottom: 2px solid #e0e0e0;
+}
+
+#pending-tasks-list li .task-main-content {
+    display: flex;
+    align-items: center;
+    flex-grow: 1;
+    gap: 15px;
+}
+
+#pending-tasks-list li .complete-checkbox {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+#pending-tasks-list li .task-details {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex-grow: 1;
+}
+
+#pending-tasks-list li .task-details .title {
+    font-weight: bold;
+    font-size: 1.1em;
+    color: #333;
+}
+
+#pending-tasks-list li .task-details .score {
+    font-size: 0.9em;
+    color: #777;
+    margin-top: 5px;
+}
+
+#pending-tasks-list li button {
+    margin-left: 10px;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9em;
+    transition: background-color 0.3s ease;
+}
+
+#pending-tasks-list li .edit-btn {
+    background-color: #ffc107;
+    /* Amber */
+    color: #212529;
+}
+
+#pending-tasks-list li .edit-btn:hover {
+    background-color: #e0a800;
+}
+
+#pending-tasks-list li .complete-btn {
+    background-color: #007bff;
+    color: white;
+}
+
+#pending-tasks-list li .complete-btn:hover {
+    background-color: #0056b3;
+}
+
+#pending-tasks-list li .delete-btn {
+    background-color: #dc3545;
+    color: white;
+}
+
+#pending-tasks-list li .delete-btn:hover {
+    background-color: #c82333;
+}
+
+/* Inline Edit Form in Task List */
+.task-edit-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex-grow: 1;
+}
+
+.task-edit-form input {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1em;
+}
+
+.task-edit-form .edit-score {
+    max-width: 100px;
+}
+
+#pending-tasks-list li .save-btn {
+    background-color: #28a745;
+    /* Green */
+    color: white;
+}
+
+#pending-tasks-list li .cancel-btn {
+    background-color: #6c757d;
+    /* Gray */
+    color: white;
+}
+
+/* Calendar Section Styling */
+.calendar-section {
+    margin-top: 40px;
+}
+
+.calendar-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.calendar-controls h3 {
+    margin: 0;
+    color: #2c3e50;
+    font-size: 1.5em;
+}
+
+.calendar-controls button {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 1.2em;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.calendar-controls button:hover {
+    background-color: #0056b3;
+}
+
+.month-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #dee2e6;
+}
+
+.month-tab {
+    padding: 10px 15px;
+    cursor: pointer;
+    border: none;
+    background-color: transparent;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+    font-size: 1em;
+}
+
+.month-tab.active,
+.month-tab:hover {
+    color: #007bff;
+    border-bottom-color: #007bff;
+}
+
+/* --- Dashboard Layout & Sidebar --- */
+.dashboard-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 250px;
+    background-color: #2c3e50;
+    color: #ecf0f1;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    flex-shrink: 0;
+}
+
+.sidebar-title {
+    color: #ffffff;
+    text-align: left;
+    font-size: 1.8em;
+    margin-bottom: 30px;
+}
+
+.sidebar nav {
+    flex-grow: 1;
+}
+
+.sidebar nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar nav a {
+    display: block;
+    color: #ecf0f1;
+    text-decoration: none;
+    padding: 12px 15px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    transition: background-color 0.3s ease;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    background-color: #34495e;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+}
+
+#logout-btn {
+    width: 100%;
+    background-color: #e74c3c;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.3s ease;
+}
+
+#logout-btn:hover {
+    background-color: #c0392b;
+}
+
+.main-content {
+    flex-grow: 1;
+    padding: 40px;
+    background-color: #f4f7f6;
+}
+
+.charts-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+}
+
+@media (min-width: 1200px) {
+    .charts-container {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.chart-card {
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+}
+
+.chart-card h3 {
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: #34495e;
+}
+
+/* Toast Container z-index */
+.toast-container {
+    z-index: 1100;
+    /* Higher than most elements */
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .progress-cards {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .progress-card {
+        width: 100%;
+        max-width: 350px;
+    }
+
+    .add-task-section form {
+        flex-direction: column;
+    }
+
+    .add-task-section input,
+    .add-task-section button {
+        width: 100%;
+    }
+
+    #pending-tasks-list li {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    #pending-tasks-list li button {
+        margin-top: 10px;
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .month-tabs {
+        justify-content: center;
+    }
+
+    .month-tab {
+        font-size: 0.9em;
+        padding: 8px 10px;
+    }
+
+    .dashboard-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+}

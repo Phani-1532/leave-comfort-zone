@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Leave Comfort Zone</title>
+    <link rel="stylesheet" href="../static/css/styles.css">
+</head>
+
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <h1 class="sidebar-title">Menu</h1>
+            <nav>
+                <ul>
+                    <li><a href="/dashboard" class="active">Dashboard</a></li>
+                    <li><a href="/">Goal Setting</a></li>
+                    <li><a href="/calendar">Progress</a></li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <button id="logout-btn">Logout</button>
+            </div>
+        </aside>
+        <main class="main-content">
+            <h2>Activity Overview</h2>
+            <div class="charts-container">
+                <div class="chart-card">
+                    <h3>Monthly Push Score (Current Year)</h3>
+                    <canvas id="monthly-chart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>Daily Activity (Last 30 Days)</h3>
+                    <canvas id="daily-chart"></canvas>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="../static/js/app.js"></script>
+</body>
+
+</html>
